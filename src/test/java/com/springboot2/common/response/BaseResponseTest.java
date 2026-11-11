@@ -2,6 +2,7 @@ package com.springboot2.common.response;
 
 import com.springboot2.common.enums.ResultCode;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
