@@ -8,3 +8,16 @@ spring:
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  configuration:
+    # 开启驼峰（默认开启）
+    map-underscore-to-camel-case: true
+    # 开启 SQL 日志
+    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  # 签名密钥，至少 32 个字符，上线前改成环境变量注入
+  secret: spring-boot-2-jwt-secret-key-change-me-in-prod-2026
+  # token 有效期（秒）：18 小时 = 18 * 60 * 60 = 64800
+  expire-seconds: 64800

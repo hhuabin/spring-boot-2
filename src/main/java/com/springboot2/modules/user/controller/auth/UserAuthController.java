@@ -6,6 +6,7 @@ import com.springboot2.modules.user.dto.auth.UserLoginDTO;
 import com.springboot2.modules.user.service.auth.UserAuthService;
 import com.springboot2.modules.user.vo.auth.LoginVO;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Controller;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,9 @@ import javax.annotation.Resource;
  */
 @Slf4j
 @CrossOrigin(origins = "*")       // 临时使用，上线需要在 nginx 配跨域
-@RestController
+// @RestController
+@Controller
+@ResponseBody
 @RequestMapping("/user/auth")
 public class UserAuthController {
 

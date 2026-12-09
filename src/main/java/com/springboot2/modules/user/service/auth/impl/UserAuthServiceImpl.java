@@ -6,6 +6,7 @@ import com.springboot2.modules.user.vo.auth.LoginVO;
 import com.springboot2.modules.user.entity.info.UserInfo;
 import com.springboot2.modules.user.service.info.UserInfoService;
 import com.springboot2.modules.user.vo.info.UserInfoVO;
+import com.springboot2.utils.jwt.JwtUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -22,11 +23,11 @@ import java.util.Objects;
 @Service
 public class UserAuthServiceImpl implements UserAuthService {
 
-    /** TODO 接入 JWT 后替换为真实 token 生成 */
-    private static final String TEMPORARY_ACCESS_TOKEN = "temporary-access-token";
-
     @Resource
     private UserInfoService userInfoService;
+
+    @Resource
+    private JwtUtil jwtUtil;
 
     @Override
     public LoginVO login(UserLoginDTO request) {
@@ -38,7 +39,8 @@ public class UserAuthServiceImpl implements UserAuthService {
         }
 
         LoginVO loginVO = new LoginVO();
-        loginVO.setAccessToken(TEMPORARY_ACCESS_TOKEN);
+        // 签发 token：把 userId 放进票里，返回给前端
+        loginVO.setAccessToken(jwtUtil.generateToken(userInfo.getUserId()));
         loginVO.setUserInfo(UserInfoVO.from(userInfo));
         return loginVO;
     }

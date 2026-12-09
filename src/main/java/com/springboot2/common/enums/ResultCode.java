@@ -25,6 +25,8 @@ public enum ResultCode {
     SERVICE_UNAVAILABLE(503, "服务暂不可用"),
 
     // ==================== 业务错误 ====================
+    TOKEN_EXPIRED(40101, "Token 已过期"),
+    TOKEN_INVALID(40102, "Token 无效"),
 
     USER_NOT_FOUND(3001, "用户不存在"),
     USERNAME_ALREADY_EXISTS(3002, "用户名已存在"),
