@@ -16,5 +16,5 @@ public interface UserAuthService {
      * @param request 用户名和密码
      * @return 登录成功后的令牌和脱敏用户信息；用户名或密码错误时返回 null
      */
-    LoginVO login(UserLoginDTO request);
+    LoginVO getAccessTokenByUserName(UserLoginDTO request);
 }

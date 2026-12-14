@@ -10,6 +10,10 @@ mybatis-plus:
   # 实体类包路径（配置后 XML 中可以直接使用类名）
   type-aliases-package: com.springboot2.modules.user.info.entity
 
+  global-config:
+    db-config:
+      # 默认值是 assign_id（雪花算法）
+      id-type: auto
   configuration:
     # 数据库字段下划线自动映射 Java 驼峰属性（默认开启）
     map-underscore-to-camel-case: true

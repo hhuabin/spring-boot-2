@@ -30,7 +30,7 @@ public class UserAuthServiceImpl implements UserAuthService {
     private JwtUtil jwtUtil;
 
     @Override
-    public LoginVO login(UserLoginDTO request) {
+    public LoginVO getAccessTokenByUserName(UserLoginDTO request) {
         UserInfo userInfo = userInfoService.getUserInfoByUserName(request.getUserName());
 
         // 用户不存在和密码不正确使用相同提示，避免泄露用户名是否存在。

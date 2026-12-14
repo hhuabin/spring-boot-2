@@ -36,7 +36,7 @@ public class UserAuthController {
      * @return 登录成功后的脱敏用户信息
      */
     @PostMapping("/login")
-    public BaseResponse<LoginVO> login(@RequestBody UserLoginDTO request) {
+    public BaseResponse<LoginVO> getAccessTokenByUserName(@RequestBody UserLoginDTO request) {
         log.info("进入 /user/auth/login 用户登录接口");
         if (request == null
                 || !StringUtils.hasText(request.getUserName())
@@ -44,7 +44,7 @@ public class UserAuthController {
             return BaseResponse.fail(ResultCode.PARAM_ERROR);
         }
 
-        LoginVO loginVO = userAuthService.login(request);
+        LoginVO loginVO = userAuthService.getAccessTokenByUserName(request);
         if (loginVO == null) {
             return BaseResponse.fail(ResultCode.PASSWORD_ERROR);
         }

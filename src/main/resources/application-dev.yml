@@ -4,12 +4,17 @@ server:
 
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/spring_boot_2
-    username: root
-    password: root
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    druid:
+      url: jdbc:mysql://localhost:3306/spring_boot_2
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      username: root
+      password: root
 
 mybatis-plus:
+  global-config:
+    db-config:
+      # 默认值是 assign_id（雪花算法）
+      id-type: auto
   configuration:
     # 开启驼峰（默认开启）
     map-underscore-to-camel-case: true

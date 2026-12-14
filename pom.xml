@@ -41,6 +41,12 @@
             <artifactId>mybatis-plus-boot-starter</artifactId>
             <version>${mybatis-plus.version}</version>
         </dependency>
+        <!-- mybatis-plus 分页插件依赖 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-jsqlparser</artifactId>
+            <version>${mybatis-plus.version}</version>
+        </dependency>
 
         <!-- lombok 简化 Java Bean 开发 -->
         <dependency>
@@ -48,6 +54,12 @@
             <artifactId>lombok</artifactId>
             <!-- 依赖在编译阶段有效 -->
             <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid-spring-boot-starter</artifactId>
+            <version>1.2.6</version> <!-- 建议使用较新的 1.2.x 版本 -->
         </dependency>
 
         <!-- JWT API -->

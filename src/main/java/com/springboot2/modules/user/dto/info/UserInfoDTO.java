@@ -3,6 +3,7 @@ package com.springboot2.modules.user.dto.info;
 import com.springboot2.common.request.BaseRequest;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 /**
  * @description 用户信息请求参数
@@ -11,6 +12,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@ToString
 public class UserInfoDTO extends BaseRequest {
 
     /** 查询用户时使用的用户 ID */

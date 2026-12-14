@@ -1,12 +1,10 @@
 package com.springboot2.modules.user.vo.info;
 
+import com.springboot2.common.utils.date.DateUtils;
 import com.springboot2.modules.user.entity.info.UserInfo;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 /**
  * @description 用户信息返回参数
@@ -18,18 +16,18 @@ import java.time.LocalDateTime;
 @ToString
 public class UserInfoVO {
 
-    private Long userId;
+    private String userId;
     private String userName;
     private String realName;
     private String phone;
-    private LocalDate birthday;
+    private String birthday;
     private Integer gender;
     private String email;
     private String address;
     private String avatar;
     private String signature;
     private Integer status;
-    private LocalDateTime lastLoginTime;
+    private String lastLoginTime;
 
     /**
      * @description 将数据库实体转换为返回给前端的对象。
@@ -41,18 +39,18 @@ public class UserInfoVO {
         }
 
         UserInfoVO vo = new UserInfoVO();
-        vo.setUserId(userInfo.getUserId());
+        vo.setUserId(userInfo.getUserId() == null ? null : String.valueOf(userInfo.getUserId()));
         vo.setUserName(userInfo.getUserName());
         vo.setRealName(userInfo.getRealName());
         vo.setPhone(userInfo.getPhone());
-        vo.setBirthday(userInfo.getBirthday());
+        vo.setBirthday(DateUtils.formatDate(userInfo.getBirthday()));
         vo.setGender(userInfo.getGender());
         vo.setEmail(userInfo.getEmail());
         vo.setAddress(userInfo.getAddress());
         vo.setAvatar(userInfo.getAvatar());
         vo.setSignature(userInfo.getSignature());
         vo.setStatus(userInfo.getStatus());
-        vo.setLastLoginTime(userInfo.getLastLoginTime());
+        vo.setLastLoginTime(DateUtils.formatDateTime(userInfo.getLastLoginTime()));
         return vo;
     }
 

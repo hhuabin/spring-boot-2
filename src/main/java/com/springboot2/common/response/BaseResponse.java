@@ -16,7 +16,7 @@ import lombok.Setter;
 public class BaseResponse<T> {
 
     /** 业务响应码 */
-    private int code;
+    private Integer code;
 
     /** 响应消息 */
     private String message = "";
@@ -29,7 +29,7 @@ public class BaseResponse<T> {
     public BaseResponse() {
     }
 
-    public BaseResponse(int code, String message) {
+    public BaseResponse(Integer code, String message) {
         this.code = code;
         this.message = message;
     }
@@ -44,7 +44,7 @@ public class BaseResponse<T> {
         this.data = data;
     }
 
-    public BaseResponse(int code, String message, T data) {
+    public BaseResponse(Integer code, String message, T data) {
         this.code = code;
         this.message = message;
         this.data = data;

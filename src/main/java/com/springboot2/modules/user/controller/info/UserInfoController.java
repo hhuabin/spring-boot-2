@@ -2,8 +2,10 @@ package com.springboot2.modules.user.controller.info;
 
 import com.springboot2.common.enums.ResultCode;
 import com.springboot2.common.response.BaseResponse;
+import com.springboot2.common.response.PageResponse;
 import com.springboot2.modules.user.entity.info.UserInfo;
 import com.springboot2.modules.user.dto.info.UserInfoDTO;
+import com.springboot2.modules.user.dto.info.UserInfoPageDTO;
 import com.springboot2.modules.user.service.info.UserInfoService;
 import com.springboot2.modules.user.vo.info.UserInfoVO;
 import com.springboot2.modules.user.vo.info.UserNameVO;
@@ -30,7 +32,7 @@ public class UserInfoController {
      * @param request 用户信息查询请求参数
      * @return 用户信息
      */
-    @PostMapping("/getUserInfoById")
+    @PostMapping("/userInfoById")
     public BaseResponse<UserInfoVO> getUserInfoById(@RequestBody UserInfoDTO request) {
         BaseResponse<UserInfoVO> response = new BaseResponse<>();
 
@@ -54,7 +56,7 @@ public class UserInfoController {
      * @param userId 用户 id
      * @return 用户名
      */
-    @GetMapping("/getUserNameById")
+    @GetMapping("/userName")
     public BaseResponse<UserNameVO> getUserNameById(@RequestParam("userId") Long userId) {
         BaseResponse<UserNameVO> response = new BaseResponse<>();
 
@@ -70,6 +72,20 @@ public class UserInfoController {
         }
 
         response.success(UserNameVO.from(userInfo));
+        return response;
+    }
+
+    /**
+     * 批量查询用户信息（分页）
+     * @param request 分页与过滤条件，可不传（默认第 1 页、每页 10 条）
+     * @return 分页结果，records 为当前页用户列表
+     */
+    @PostMapping("/pageUserInfo")
+    public BaseResponse<PageResponse<UserInfoVO>> pageUserInfo(@RequestBody(required = false) UserInfoPageDTO request) {
+        BaseResponse<PageResponse<UserInfoVO>> response = new BaseResponse<>();
+        PageResponse<UserInfo> userInfoPageResponse = userInfoService.pageUserInfo(request);
+
+        response.success(userInfoPageResponse.map(UserInfoVO::from));
         return response;
     }
 }

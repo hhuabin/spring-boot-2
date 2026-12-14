@@ -12,7 +12,7 @@ import lombok.Setter;
 @Setter
 public class BaseRequest {
 
-    /** 请求时间：格式 YYYY-MM-DD hh:mm:ss */
+    /** 请求时间：格式 yyyy-MM-dd HH:mm:ss */
     private String timestamp;
 
     public BaseRequest() {

@@ -1,5 +1,7 @@
 package com.springboot2.modules.user.service.info;
 
+import com.springboot2.common.response.PageResponse;
+import com.springboot2.modules.user.dto.info.UserInfoPageDTO;
 import com.springboot2.modules.user.entity.info.UserInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
@@ -50,4 +52,28 @@ public class UserInfoServiceTest {
         log.info("不存在的 id 查询结果：{}", userInfo);
         Assertions.assertNull(userInfo, "不存在的 id 不应查到用户");
     }
+
+    /**
+     * 分页查询：第 1 页取 5 条，userId 取小于等于 10 的用户
+     */
+    @Test
+    void pageUserInfoTest() {
+        UserInfoPageDTO query = new UserInfoPageDTO();
+        query.setPageNum(1);
+        query.setPageSize(5);
+        query.setUserId(10L);
+
+        PageResponse<UserInfo> page = userInfoService.pageUserInfo(query);
+
+        log.info("分页结果：total={}, pageNum={}, pageSize={}, hasNextPage={}, records={}",
+                page.getTotal(), page.getPageNum(), page.getPageSize(), page.isHasNextPage(),
+                page.getRecords());
+        Assertions.assertEquals(1L, page.getPageNum());
+        Assertions.assertEquals(5L, page.getPageSize());
+        Assertions.assertTrue(page.getRecords().size() <= 5, "当前页条数不应超过 pageSize");
+        Assertions.assertNotNull(page.getRecords(), "records 不应为 null");
+        page.getRecords().forEach(userInfo ->
+                Assertions.assertEquals(0, userInfo.getIsDeleted(), "分页结果不应包含已删除用户"));
+    }
+
 }
