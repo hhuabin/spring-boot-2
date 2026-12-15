@@ -35,6 +35,14 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- lombok 简化 Java Bean 开发 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <!-- 依赖在编译阶段有效 -->
+            <optional>true</optional>
+        </dependency>
+
         <!-- mybatis-plus -->
         <dependency>
             <groupId>com.baomidou</groupId>
@@ -46,14 +54,6 @@
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-jsqlparser</artifactId>
             <version>${mybatis-plus.version}</version>
-        </dependency>
-
-        <!-- lombok 简化 Java Bean 开发 -->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <!-- 依赖在编译阶段有效 -->
-            <optional>true</optional>
         </dependency>
 
         <dependency>
@@ -68,7 +68,6 @@
             <artifactId>jjwt-api</artifactId>
             <version>${jjwt.version}</version>
         </dependency>
-
         <!-- JWT 实现 -->
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
@@ -76,13 +75,25 @@
             <version>${jjwt.version}</version>
             <scope>runtime</scope>
         </dependency>
-
         <!-- JWT JSON 序列化 -->
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-jackson</artifactId>
             <version>${jjwt.version}</version>
             <scope>runtime</scope>
+        </dependency>
+
+        <!-- XXL-JOB 依赖 -->
+        <dependency>
+            <groupId>com.xuxueli</groupId>
+            <artifactId>xxl-job-core</artifactId>
+            <version>2.4.1</version>
+        </dependency>
+
+        <!-- Spring Boot 邮件发送依赖 JavaMail -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
         </dependency>
 
         <!-- Spring Boot 测试依赖，仅在测试阶段使用 -->

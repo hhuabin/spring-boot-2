@@ -23,7 +23,7 @@ import javax.annotation.Resource;
 // @RestController
 @Controller
 @ResponseBody
-@RequestMapping("/user/auth")
+@RequestMapping("/user/auths")
 public class UserAuthController {
 
     @Resource

@@ -9,6 +9,13 @@ spring:
       driver-class-name: com.mysql.cj.jdbc.Driver
       username: root
       password: root
+  mail:
+    # SMTP 服务器地址，比如 QQ 邮箱
+    host: smtp.qq.com
+    # SMTP 端口
+    port: 465
+    # 发件人邮箱
+    username: 123456@qq.com
 
 mybatis-plus:
   global-config:
@@ -26,3 +33,10 @@ jwt:
   secret: spring-boot-2-jwt-secret-key-change-me-in-prod-2026
   # token 有效期（秒）：18 小时 = 18 * 60 * 60 = 64800
   expire-seconds: 64800
+
+xxl:
+  job:
+    admin:
+
+    executor:
+      appname: springboot-executor

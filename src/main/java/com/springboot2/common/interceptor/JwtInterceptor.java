@@ -9,6 +9,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.HandlerInterceptor;
+import org.springframework.web.servlet.ModelAndView;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
@@ -36,6 +37,9 @@ public class JwtInterceptor implements HandlerInterceptor {
     @Resource
     private ObjectMapper objectMapper;
 
+    /**
+     * 请求预处理
+     */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         // 跨域预检请求不带 token，直接放行
@@ -84,4 +88,8 @@ public class JwtInterceptor implements HandlerInterceptor {
         response.getWriter().write(objectMapper.writeValueAsString(body));
         return false;
     }
+
+    /** 请求处理完成之后 */
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {}
 }

@@ -21,7 +21,7 @@ import javax.annotation.Resource;
 @Slf4j
 @CrossOrigin(origins = "*")       // 临时使用，上线需要在 nginx 配跨域
 @RestController
-@RequestMapping("/user/info")
+@RequestMapping("/user/infos")  // infos -> 模块名 + s
 public class UserInfoController {
 
     @Resource

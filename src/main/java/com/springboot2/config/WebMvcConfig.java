@@ -15,6 +15,7 @@ import javax.annotation.Resource;
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
 
+    // 自定义 jwt 登录拦截器
     @Resource
     private JwtInterceptor jwtInterceptor;
 
@@ -25,7 +26,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 // 白名单：登录接口、测试接口、错误页
                 .excludePathPatterns(
-                        "/user/auth/login",
+                        "/user/auths/login",
                         "/test/**",
                         "/error"
                 );
