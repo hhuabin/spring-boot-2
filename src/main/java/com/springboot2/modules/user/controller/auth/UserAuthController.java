@@ -46,7 +46,7 @@ public class UserAuthController {
 
         LoginVO loginVO = userAuthService.getAccessTokenByUserName(request);
         if (loginVO == null) {
-            return BaseResponse.fail(ResultCode.PASSWORD_ERROR);
+            return BaseResponse.fail(ResultCode.LOGIN_FAILED);
         }
         return BaseResponse.ok(loginVO);
     }

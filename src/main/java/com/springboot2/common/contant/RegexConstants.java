@@ -3,8 +3,8 @@ package com.springboot2.common.contant;
 import java.util.regex.Pattern;
 
 /**
- * @author hhuabin
  * @description 正则表达式
+ * @author hhuabin
  * @date 2026-11-26 11:38
  */
 public class RegexConstants {

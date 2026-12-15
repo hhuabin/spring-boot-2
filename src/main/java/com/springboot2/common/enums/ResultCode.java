@@ -15,22 +15,26 @@ public enum ResultCode {
 
     ERROR(-1, "系统内部错误"),
 
-    PARAM_ERROR(400, "请求参数错误"),
-    UNAUTHORIZED(401, "未登录或登录凭证无效"),
-    FORBIDDEN(403, "无权访问该资源"),
-    RESOURCE_NOT_FOUND(404, "请求的资源不存在"),
+    // ==================== 请求错误 400xx ====================
+    PARAM_ERROR(40000, "请求参数错误"),
+    UNAUTHORIZED(40001, "未登录或登录凭证无效"),
+    FORBIDDEN(40003, "无权访问该资源"),
+    NOT_FOUND(40004, "请求的资源不存在"),
+    METHOD_NOT_ALLOWED(40005, "请求方式不支持"),
 
-    INTERNAL_SERVER_ERROR(500, "服务器内部错误"),
-    BAD_GATEWAY(502, "网关错误"),
-    SERVICE_UNAVAILABLE(503, "服务暂不可用"),
+    // ==================== 服务端错误 500xx ====================
+    INTERNAL_SERVER_ERROR(50000, "服务器内部错误"),
+    BAD_GATEWAY(50002, "网关错误"),
+    SERVICE_UNAVAILABLE(50003, "服务暂不可用"),
 
     // ==================== 业务错误 ====================
-    TOKEN_EXPIRED(40101, "Token 已过期"),
-    TOKEN_INVALID(40102, "Token 无效"),
-
-    USER_NOT_FOUND(3001, "用户不存在"),
-    USERNAME_ALREADY_EXISTS(3002, "用户名已存在"),
-    PASSWORD_ERROR(3003, "用户名或密码错误");
+    // ==================== 登录认证 110xx ====================
+    LOGIN_FAILED(11001, "用户名或密码错误"),
+    USER_NOT_FOUND(11002, "用户不存在"),
+    USERNAME_ALREADY_EXISTS(11003, "用户名已存在"),
+    TOKEN_EXPIRED(11004, "登录凭证已过期"),
+    TOKEN_INVALID(11005, "登录凭证无效"),
+    TOKEN_MISSING(11006, "缺少登录凭证");
 
     /**
      * 业务响应码

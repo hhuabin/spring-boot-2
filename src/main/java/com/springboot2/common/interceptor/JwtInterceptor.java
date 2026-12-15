@@ -17,9 +17,9 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
- * @author hhuabin
  * @description 登录校验拦截器。每个请求进来先验票，票不对就返回
  * code=401 的 BaseResponse 并拦下请求，HTTP 状态保持 200。
+ * @author hhuabin
  * @date 2026-11-11 11:25
  */
 @Slf4j
