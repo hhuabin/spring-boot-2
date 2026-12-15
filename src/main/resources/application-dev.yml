@@ -39,4 +39,5 @@ xxl:
     admin:
 
     executor:
+      # 执行器名称，用于后台识别执行器
       appname: springboot-executor

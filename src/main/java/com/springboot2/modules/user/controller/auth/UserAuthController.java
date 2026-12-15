@@ -19,7 +19,6 @@ import javax.annotation.Resource;
  * @date 2026-11-02 16:02
  */
 @Slf4j
-@CrossOrigin(origins = "*")       // 临时使用，上线需要在 nginx 配跨域
 // @RestController
 @Controller
 @ResponseBody

@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
  * @author hhuabin
  * @date 2026-10-09 17:00
  */
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "*")       // 临时使用，上线需要在 nginx 配跨域
 @RestController
 @RequestMapping("test")
 public class TestController {
