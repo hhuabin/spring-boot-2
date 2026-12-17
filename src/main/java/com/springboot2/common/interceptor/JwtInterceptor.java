@@ -70,6 +70,7 @@ public class JwtInterceptor implements HandlerInterceptor {
                 : null;
 
         if (!StringUtils.hasText(token)) {
+            log.warn("拦截请求（token 缺失） | URI={}", request.getRequestURI());
             return unauthorized(response, ResultCode.TOKEN_MISSING);
         }
 
@@ -79,11 +80,11 @@ public class JwtInterceptor implements HandlerInterceptor {
             return true;
         } catch (ExpiredJwtException e) {
             // token 已过期，和「无效」分开，前端好区分是否要引导重新登录
-            log.warn("token 已过期");
+            log.warn("拦截请求（token 过期） | URI={} | token={}", request.getRequestURI(), token);
             return unauthorized(response, ResultCode.TOKEN_EXPIRED);
         } catch (JwtException | IllegalArgumentException e) {
             // 签名被改、格式乱等，统一记为无效凭证
-            log.warn("token 无效：{}", e.getMessage());
+            log.warn("拦截请求（token 无效） | URI={} | token={}", request.getRequestURI(), token);
             return unauthorized(response, ResultCode.TOKEN_INVALID);
         }
     }

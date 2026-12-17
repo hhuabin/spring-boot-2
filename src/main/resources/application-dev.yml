@@ -26,7 +26,7 @@ mybatis-plus:
     # 开启驼峰（默认开启）
     map-underscore-to-camel-case: true
     # 开启 SQL 日志
-    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 jwt:
   # 签名密钥，至少 32 个字符，上线前改成环境变量注入
@@ -41,3 +41,26 @@ xxl:
     executor:
       # 执行器名称，用于后台识别执行器
       appname: springboot-executor
+
+# Spring Boot 应用日志（SLF4J/Logback 输出的日志）
+logging:
+  # 日志级别
+  level:
+    # 全局日志级别（默认是 info）
+    root: info
+
+  # 日志文件
+  file:
+    # 默认在根目录下
+    name: logs/service.log
+  # 日志滚动策略
+  logback:
+    rollingpolicy:
+      # 按日期和文件大小滚动（文件达到 10MB 或 日期跨天 触发日志滚动）
+      file-name-pattern: "logs/service.%d{yyyy-MM-dd}.%i.log"
+      # 单个日志文件最大容量
+      max-file-size: 10MB
+      # 历史日志保留天数
+      max-history: 30
+      # 日志总容量
+      total-size-cap: 100MB

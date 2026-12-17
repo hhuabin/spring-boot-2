@@ -32,13 +32,16 @@ public class UserInfoController {
      * @return 用户信息
      */
     @PostMapping("/userInfoById")
-    public BaseResponse<UserInfoVO> getUserInfoById(@RequestBody UserInfoDTO request) {
+    public BaseResponse<UserInfoVO> getUserInfoById(@RequestBody UserInfoDTO request, @RequestAttribute("userId") Long loginUserId) {
         BaseResponse<UserInfoVO> response = new BaseResponse<>();
 
         if (request == null || request.getUserId() == null) {
             response.error(ResultCode.PARAM_ERROR);
             return response;
         }
+
+        // 打印 token 里的 userId，用于追踪是谁发起的这次查询
+        log.info("查询用户信息 | 登录用户 userId={} | 查询目标 userId={}", loginUserId, request.getUserId());
 
         UserInfo userInfo = userInfoService.getById(request.getUserId());
         if (userInfo == null) {
@@ -56,13 +59,16 @@ public class UserInfoController {
      * @return 用户名
      */
     @GetMapping("/userName")
-    public BaseResponse<UserNameVO> getUserNameById(@RequestParam("userId") Long userId) {
+    public BaseResponse<UserNameVO> getUserNameById(@RequestParam("userId") Long userId, @RequestAttribute("userId") Long loginUserId) {
         BaseResponse<UserNameVO> response = new BaseResponse<>();
 
         if (userId == null) {
             response.error(ResultCode.PARAM_ERROR);
             return response;
         }
+
+        // 打印 token 里的 userId，用于追踪是谁发起的这次查询
+        log.info("查询用户名 | 登录用户 userId={} | 查询目标 userId={}", loginUserId, userId);
 
         UserInfo userInfo = userInfoService.getById(userId);
         if (userInfo == null) {

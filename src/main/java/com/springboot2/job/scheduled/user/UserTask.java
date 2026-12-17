@@ -11,14 +11,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class UserTask {
 
-    // 30s 执行一次定时任务
+    // 60s 执行一次定时任务
     @Scheduled(
-            cron = "0/30 * * * * ?",
+            cron = "0 * * * * ?",
             zone = "Asia/Shanghai"
     )
     public void executeUserTask() {
 
-        System.out.println("执行 SpringTask 定时任务 Scheduled（30s 一次）");
+        System.out.println("执行 SpringTask 定时任务 Scheduled（60s 一次）");
 
     }
 }

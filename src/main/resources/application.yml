@@ -18,4 +18,4 @@ mybatis-plus:
     # 数据库字段下划线自动映射 Java 驼峰属性（默认开启）
     map-underscore-to-camel-case: true
     # 开启 SQL 日志
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

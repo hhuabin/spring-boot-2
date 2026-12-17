@@ -4,6 +4,7 @@ import com.springboot2.common.enums.ResultCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 /**
  * @description 公共返回参数对象
@@ -13,6 +14,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@ToString
 public class BaseResponse<T> {
 
     /** 业务响应码 */
